@@ -119,7 +119,8 @@ h1 i{font:700 1.12em Caveat,cursive;color:#d8cdfb;-webkit-text-stroke:6px #8a6fd
 .row>small{display:block;margin:5px 0 8px;font-size:13.5px;line-height:1.45;color:var(--mut)}
 .row .inc{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;gap:6px}.row .inc li{padding:4px 10px;border-radius:999px;font:500 12px Inter;color:var(--ink2);background:rgba(143,169,234,.18)}
 .row .fmt{font-size:12.5px;color:var(--ink2)}.row .fmt span{font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:11px;color:var(--mut)}
-.fgs{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.fgs{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start}
+.fgs.mas{display:flex;gap:20px;align-items:flex-start}.fcol{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:20px}
 
 .adw{display:flex;flex-direction:column;gap:8px;align-items:stretch}.adw .ad{flex:1}.vmad{all:unset;cursor:pointer;align-self:flex-start;padding:7px 16px;border-radius:999px;font:600 13px Inter;color:#40307a;background:#e1d6fa;box-shadow:0 6px 12px -8px rgba(90,70,140,.6)}.vmad:hover{background:#d3c4f5}.vmad[hidden]{display:none}
 .row .vm{all:unset;cursor:pointer;display:inline-block;margin:0 0 10px;padding:7px 16px;border-radius:999px;font:600 13px Inter;color:var(--ink2);background:#e1d6fa;box-shadow:0 6px 12px -8px rgba(90,70,140,.6)}.row .vm:hover{background:#d3c4f5}.row .vm[hidden]{display:none}
@@ -228,3 +229,12 @@ fx();setTimeout(function(){go(1)},50);setTimeout(fx,500);
 })();
 </script>
 </html>
+<script>
+/* "Modelos e valores": cada cartão com a sua altura, distribuídos pela coluna mais curta (sem espaço em branco esticado) */
+(function(){var g=document.querySelector('.fgs');if(!g)return;var cards=[].slice.call(g.children);
+function lay(){var n=Math.max(1,Math.min(cards.length,Math.floor((g.clientWidth+20)/320)));if(g._n===n)return;g._n=n;
+g.classList.add('mas');g.innerHTML='';var cols=[];for(var i=0;i<n;i++){var c=document.createElement('div');c.className='fcol';g.appendChild(c);cols.push(c)}
+cards.forEach(function(card){var m=cols[0];cols.forEach(function(c){if(c.offsetHeight<m.offsetHeight)m=c});m.appendChild(card)})}
+lay();var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(lay,120)});
+})();
+</script>
